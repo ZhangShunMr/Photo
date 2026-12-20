@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101013">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Daily Camera · 智能人像相机</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./touch.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" as="image" href="./coast.jpg">
+  <script type="module" crossorigin src="./assets/index-CJI-3oyN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DWeZZD2k.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1><img src="./icon.svg" alt="">Daily Camera</h1>
+    <button id="start" class="primary"><i data-lucide="camera"></i><span>开启相机</span></button>
+    <button id="settings" class="round" aria-label="相机设置"><i data-lucide="settings"></i></button>
+  </header>
+  <main>
+    <section class="camera" aria-label="拍摄">
+      <div id="frame">
+        <img id="photo" src="./coast.jpg" alt="人像示例">
+        <video id="video" muted playsinline autoplay hidden></video>
+        <canvas id="target"></canvas>
+        <div id="grid"></div>
+        <div id="focus" hidden><b></b><b></b><b></b><b></b></div>
+        <div class="overlay-top">
+          <span class="glass" id="source">示例画面</span>
+          <button class="glass" id="ratio" aria-label="切换画幅">4:3</button>
+          <button class="glass" id="grid-btn" aria-label="构图网格" aria-pressed="true"><i data-lucide="grid-3x3"></i></button>
+          <button class="glass" id="expand" aria-label="放大取景框"><i data-lucide="maximize"></i></button>
+        </div>
+        <button id="mini-score" class="glass mobile" aria-label="查看构图建议"><b>–</b><span></span></button>
+        <div id="zoom" class="glass" role="group" aria-label="数码变焦">
+          <button data-z="1" aria-pressed="true">1×</button><button data-z="1.5">1.5×</button><button data-z="2">2×</button><button data-z="3">3×</button>
+        </div>
+        <div id="count" hidden></div>
+      </div>
+      <div id="controls">
+        <button id="import" class="round" aria-label="导入照片" title="导入照片"><i data-lucide="image-plus"></i></button>
+        <button id="shutter" aria-label="拍照"></button>
+        <button id="flip" class="round" aria-label="切换前后镜头" title="切换前后镜头"><i data-lucide="switch-camera"></i></button>
+      </div>
+    </section>
+    <aside>
+      <nav aria-label="拍摄模式">
+        <button id="portrait" aria-pressed="true"><i data-lucide="user-round"></i>智能人像</button>
+        <button id="match" aria-pressed="false"><i data-lucide="scan-face"></i>参考跟拍</button>
+      </nav>
+      <div id="ref" hidden>
+        <button id="pick"><i data-lucide="image-plus"></i><img alt="" hidden><span>选择参考照</span></button>
+        <label id="opacity" hidden>叠影<input type="range" min="0" max="90" value="30" aria-label="参考照不透明度"></label>
+        <button id="clear" hidden aria-label="移除参考照"><i data-lucide="x"></i></button>
+      </div>
+      <div class="mobile tools">
+        <button id="open-look"><i data-lucide="blend"></i>滤镜</button>
+        <button data-toggle="voice"><i data-lucide="volume-2"></i>语音</button>
+        <button data-toggle="auto"><i data-lucide="timer"></i>自动快门</button>
+      </div>
+      <div id="advice">
+        <div class="rating">
+          <div class="dial">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="progress" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <strong id="score">–</strong>
+          </div>
+          <div><span class="eyebrow"><i data-lucide="sparkles"></i><span id="score-title">构图评分</span></span><h2 id="hint">正在分析画面</h2></div>
+        </div>
+        <div id="tips">
+          <div><i data-lucide="scan"></i><span>人物位置</span><b></b></div>
+          <div><i data-lucide="sun"></i><span>画面光线</span><b></b></div>
+          <div><i data-lucide="move-diagonal"></i><span>拍摄距离</span><b></b></div>
+        </div>
+      </div>
+      <div id="looks">
+        <div class="heading"><i data-lucide="blend"></i>滤镜风格<button id="tune" aria-label="影调调节"><i data-lucide="sliders-horizontal"></i></button></div>
+        <div id="presets"></div>
+        <div id="adjust" hidden>
+          <label>自动优化<input id="optimize" type="checkbox" role="switch" checked></label>
+          <label>亮度<input id="brightness" type="range" min="-40" max="40" value="0"><output>0</output></label>
+          <label>对比度<input id="contrast" type="range" min="-40" max="40" value="0"><output>0</output></label>
+          <button id="reset">重置影调</button>
+        </div>
+      </div>
+      <div id="toggles">
+        <button data-toggle="voice" role="switch"><i data-lucide="volume-2"></i>语音指导<span></span></button>
+        <button data-toggle="auto" role="switch"><i data-lucide="timer"></i>自动快门<span></span></button>
+      </div>
+    </aside>
+  </main>
+</div>
+<input type="file" id="files" accept="image/*" hidden>
+<dialog id="sheet">
+  <div class="heading"><strong></strong><button class="close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div hidden id="extras">
+  <div id="prefs">
+    <label>自动取景<input role="switch" type="checkbox" id="autozoom"></label>
+    <p>人物偏小时自动放大，手动选择倍率可退出。网页使用数码裁切。</p>
+    <label>手机水平提醒<input role="switch" type="checkbox" id="level"></label>
+    <p>竖屏手持时检测左右倾斜，需要允许访问方向传感器。</p>
+    <label>快门延时<select id="delay"><option value="0">关闭</option><option value="3">3 秒</option><option value="10">10 秒</option></select></label>
+    <button id="sample"><i data-lucide="rotate-ccw"></i>返回示例画面</button>
+    <p>自动快门仅在相机开启、构图达 85 分并稳定约 2 秒后触发，每次开启拍一张。评分用于辅助取景。</p>
+    <p>图像在本机处理，不上传。首次识别需下载姿态模型。请在 HTTPS 页面中允许相机权限。</p>
+  </div>
+</div>
+<dialog id="result">
+  <div class="heading"><strong>照片预览</strong><button class="close" aria-label="关闭预览"><i data-lucide="x"></i></button></div>
+  <img alt="拍摄的照片" id="output">
+  <div id="versions"><button aria-pressed="true">优化后</button><button>原图</button></div>
+  <div id="actions">
+    <button id="again">返回拍摄</button>
+    <button id="share" aria-label="分享照片"><i data-lucide="share"></i></button>
+    <a class="primary" id="save" download><i data-lucide="download"></i>保存照片</a>
+  </div>
+  <p>在 iPhone 上也可长按照片存入相册</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

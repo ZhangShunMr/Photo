@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/vision/
+.DS_Store
+portable/

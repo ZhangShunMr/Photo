@@ -1,0 +1,3 @@
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+ <g fill="#c0acff" stroke="#101013" stroke-width="1.35"><path id="a" d="M3.2 13.6a18 18 0 0 1 14.9-11.5L24.7 13.6Z"/><use href="#a" transform="rotate(60 20 20)"/><use href="#a" transform="rotate(120 20 20)"/><use href="#a" transform="rotate(180 20 20)"/><use href="#a" transform="rotate(240 20 20)"/><use href="#a" transform="rotate(300 20 20)"/></g>
+</svg>
